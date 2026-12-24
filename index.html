@@ -18,10 +18,12 @@
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       margin: 0;
       padding: 0;
-      background-color: #e5e7eb;
+      background-color: #f0f2f5;
     }
 
-    /* Desktop phone frame presentation */
+    /* =========================================
+       MOBILE VIEW (< 768px) — Exact Phone UI
+       ========================================= */
     .phone-frame {
       width: 100%;
       min-height: 100vh;
@@ -33,26 +35,52 @@
       overflow-x: hidden;
     }
 
-    @media (min-width: 480px) {
-      body {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        min-height: 100vh;
-        padding: 24px 12px;
-        background: #dce1e7;
-      }
+    .desktop-view {
+      display: none;
+    }
+
+    /* =========================================
+       PC / DESKTOP VIEW (>= 768px)
+       ========================================= */
+    @media (min-width: 768px) {
       .phone-frame {
-        width: 393px;
-        height: 852px;
-        min-height: 852px;
-        border-radius: 44px;
-        box-shadow: 0 25px 60px -12px rgba(0, 0, 0, 0.28), 0 0 0 1px rgba(0, 0, 0, 0.08);
-        overflow: hidden;
+        display: none;
+      }
+
+      .desktop-view {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        width: 100%;
+        background-color: #f0f2f5;
+        font-family: Helvetica, Arial, "Inter", sans-serif;
       }
     }
 
-    /* Floating Label Input Styles */
+    /* Desktop Input Focus */
+    .pc-input {
+      width: 100%;
+      padding: 14px 16px;
+      font-size: 17px;
+      line-height: 16px;
+      color: #1c1e21;
+      background: #ffffff;
+      border: 1px solid #dddfe2;
+      border-radius: 6px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .pc-input::placeholder {
+      color: #8a8d91;
+    }
+
+    .pc-input:focus {
+      border-color: #1877f2;
+      box-shadow: 0 0 0 2px #e7f3ff;
+    }
+
+    /* Mobile Floating Label Input Styles */
     .fb-input-group {
       position: relative;
       width: 100%;
@@ -364,14 +392,157 @@
         <div class="w-[134px] h-[5px] bg-white/85 rounded-full"></div>
       </div>
     </div>
+  </div>
 
-    <!-- Subtle Custom Toast Message Box (replaces alert) -->
-    <div
-      id="toast"
-      class="pointer-events-none fixed left-1/2 -translate-x-1/2 top-16 bg-[#1c1e21]/90 text-white text-[13px] font-medium px-4 py-2.5 rounded-full shadow-lg opacity-0 transition-opacity duration-200 z-50 whitespace-nowrap"
-    >
-      Message
-    </div>
+  <!-- =========================================================
+       PC / DESKTOP VIEW (>= 768px)
+       ========================================================= -->
+  <div class="desktop-view" id="desktopApp">
+    <!-- Main Centered Two-Column Section -->
+    <main class="flex-1 flex items-center justify-center px-6 pt-16 pb-28">
+      <div class="w-full max-w-[980px] flex flex-col lg:flex-row items-center lg:items-start justify-between gap-10 lg:gap-12">
+        <!-- Left Column: Wordmark & Tagline -->
+        <div class="w-full max-w-[500px] lg:pt-[76px] text-center lg:text-left">
+          <h1 class="text-[56px] lg:text-[62px] font-bold text-[#1877f2] tracking-[-0.04em] leading-[1.05] select-none mb-2">
+            facebook
+          </h1>
+          <p class="text-[24px] lg:text-[28px] font-normal text-[#1c1e21] leading-[32px] tracking-[-0.01em]">
+            Facebook helps you connect and share with the people in your life.
+          </p>
+        </div>
+
+        <!-- Right Column: Login Card + Create a Page -->
+        <div class="w-full max-w-[396px] flex flex-col items-center">
+          <div class="w-full bg-white rounded-[8px] shadow-[0_2px_4px_rgba(0,0,0,0.1),0_8px_16px_rgba(0,0,0,0.1)] p-4 pb-6">
+            <form id="pcLoginForm" class="flex flex-col gap-3" onsubmit="handlePcLogin(event)" novalidate>
+              <input
+                type="text"
+                id="pcEmailInput"
+                class="pc-input"
+                placeholder="Email address or phone number"
+                autocomplete="username"
+                aria-label="Email address or phone number"
+              />
+              <input
+                type="password"
+                id="pcPasswordInput"
+                class="pc-input"
+                placeholder="Password"
+                autocomplete="current-password"
+                aria-label="Password"
+              />
+              <button
+                type="submit"
+                class="btn-press w-full h-[48px] mt-1 bg-[#1877f2] hover:bg-[#166fe5] text-white text-[20px] font-bold rounded-[6px] transition-colors"
+              >
+                Log in
+              </button>
+            </form>
+
+            <!-- Forgotten password -->
+            <div class="text-center mt-4">
+              <button
+                type="button"
+                onclick="showToast('Redirecting to account recovery...')"
+                class="text-[14px] font-medium text-[#1877f2] hover:underline"
+              >
+                Forgotten password?
+              </button>
+            </div>
+
+            <!-- Horizontal Divider -->
+            <div class="border-b border-[#dadde1] my-5"></div>
+
+            <!-- Green Create New Account Button -->
+            <div class="flex justify-center">
+              <button
+                type="button"
+                onclick="showToast('Starting new account sign up...')"
+                class="btn-press h-[48px] px-4 bg-[#42b72a] hover:bg-[#36a420] text-white text-[17px] font-bold rounded-[6px] transition-colors"
+              >
+                Create new account
+              </button>
+            </div>
+          </div>
+
+          <!-- Create a Page caption -->
+          <p class="text-[14px] text-[#1c1e21] text-center mt-7">
+            <button type="button" onclick="showToast('Create a Page')" class="font-semibold hover:underline">Create a Page</button>
+            for a celebrity, brand or business.
+          </p>
+        </div>
+      </div>
+    </main>
+
+    <!-- Desktop Footer -->
+    <footer class="bg-white w-full pt-5 pb-7 px-6 text-[12px] text-[#737373]">
+      <div class="max-w-[980px] mx-auto">
+        <!-- Languages Row -->
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5 leading-5">
+          <span class="text-[#737373]">English (UK)</span>
+          <button type="button" onclick="showToast('Language: ភាសាខ្មែរ')" class="hover:underline">ភាសាខ្មែរ</button>
+          <button type="button" onclick="showToast('Language: Français (France)')" class="hover:underline">Français (France)</button>
+          <button type="button" onclick="showToast('Language: 中文(简体)')" class="hover:underline">中文(简体)</button>
+          <button type="button" onclick="showToast('Language: 日本語')" class="hover:underline">日本語</button>
+          <button type="button" onclick="showToast('Language: ภาษาไทย')" class="hover:underline">ภาษาไทย</button>
+          <button type="button" onclick="showToast('Language: Tiếng Việt')" class="hover:underline">Tiếng Việt</button>
+          <button type="button" onclick="showToast('Language: 한국어')" class="hover:underline">한국어</button>
+          <button type="button" onclick="showToast('Language: Español')" class="hover:underline">Español</button>
+          <button type="button" onclick="showToast('Language: Português (Brasil)')" class="hover:underline">Português (Brasil)</button>
+          <button
+            type="button"
+            onclick="showToast('More languages...')"
+            class="inline-flex items-center justify-center w-[30px] h-[20px] bg-[#f5f6f7] hover:bg-[#ebedf0] border border-[#ccd0d5] rounded-[2px] text-[#4b4f56] font-bold text-[14px] leading-none"
+            aria-label="Show more languages"
+          >
+            +
+          </button>
+        </div>
+
+        <!-- Divider -->
+        <div class="border-b border-[#dddfe2] my-2.5"></div>
+
+        <!-- Footer Links -->
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-1 leading-5">
+          <button type="button" onclick="showToast('Sign Up')" class="hover:underline">Sign Up</button>
+          <button type="button" onclick="showToast('Log in')" class="hover:underline">Log in</button>
+          <button type="button" onclick="showToast('Messenger')" class="hover:underline">Messenger</button>
+          <button type="button" onclick="showToast('Facebook Lite')" class="hover:underline">Facebook Lite</button>
+          <button type="button" onclick="showToast('Video')" class="hover:underline">Video</button>
+          <button type="button" onclick="showToast('Places')" class="hover:underline">Places</button>
+          <button type="button" onclick="showToast('Games')" class="hover:underline">Games</button>
+          <button type="button" onclick="showToast('Marketplace')" class="hover:underline">Marketplace</button>
+          <button type="button" onclick="showToast('Meta Pay')" class="hover:underline">Meta Pay</button>
+          <button type="button" onclick="showToast('Meta Store')" class="hover:underline">Meta Store</button>
+          <button type="button" onclick="showToast('Meta Quest')" class="hover:underline">Meta Quest</button>
+          <button type="button" onclick="showToast('Instagram')" class="hover:underline">Instagram</button>
+          <button type="button" onclick="showToast('Threads')" class="hover:underline">Threads</button>
+          <button type="button" onclick="showToast('Privacy Policy')" class="hover:underline">Privacy Policy</button>
+          <button type="button" onclick="showToast('Privacy Centre')" class="hover:underline">Privacy Centre</button>
+          <button type="button" onclick="showToast('About')" class="hover:underline">About</button>
+          <button type="button" onclick="showToast('Create ad')" class="hover:underline">Create ad</button>
+          <button type="button" onclick="showToast('Create Page')" class="hover:underline">Create Page</button>
+          <button type="button" onclick="showToast('Developers')" class="hover:underline">Developers</button>
+          <button type="button" onclick="showToast('Careers')" class="hover:underline">Careers</button>
+          <button type="button" onclick="showToast('Cookies')" class="hover:underline">Cookies</button>
+          <button type="button" onclick="showToast('Terms')" class="hover:underline">Terms</button>
+          <button type="button" onclick="showToast('Help')" class="hover:underline">Help</button>
+        </div>
+
+        <!-- Copyright -->
+        <div class="mt-5 text-[11px] text-[#737373]">
+          Meta © 2026
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Subtle Custom Toast Message Box (shared across Mobile & PC) -->
+  <div
+    id="toast"
+    class="pointer-events-none fixed left-1/2 -translate-x-1/2 top-16 bg-[#1c1e21]/90 text-white text-[13px] font-medium px-4 py-2.5 rounded-full shadow-lg opacity-0 transition-opacity duration-200 z-50 whitespace-nowrap"
+  >
+    Message
   </div>
 
   <script>
@@ -435,6 +606,24 @@
         return;
       }
       showToast('Demo UI: Log in button clicked');
+    }
+
+    function handlePcLogin(event) {
+      event.preventDefault();
+      const user = document.getElementById('pcEmailInput').value.trim();
+      const pass = document.getElementById('pcPasswordInput').value;
+
+      if (!user) {
+        document.getElementById('pcEmailInput').focus();
+        showToast('Please enter your email address or phone number.');
+        return;
+      }
+      if (!pass) {
+        document.getElementById('pcPasswordInput').focus();
+        showToast('Please enter your password.');
+        return;
+      }
+      showToast('Demo UI: Desktop Log in button clicked');
     }
   </script>
 </body>
