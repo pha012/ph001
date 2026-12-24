@@ -71,6 +71,10 @@
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
+    .pc-input-password {
+      padding-right: 46px;
+    }
+
     .pc-input::placeholder {
       color: #8a8d91;
     }
@@ -139,6 +143,40 @@
       color: #0064e0;
     }
 
+    /* Password Visibility Toggle Button */
+    .fb-input-password {
+      padding-right: 48px !important;
+    }
+
+    .password-toggle-btn {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      border: none;
+      background: transparent;
+      color: #65676b;
+      border-radius: 9999px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+      z-index: 2;
+    }
+
+    .password-toggle-btn:hover {
+      background-color: rgba(0, 0, 0, 0.05);
+      color: #1c1e21;
+    }
+
+    .password-toggle-btn:active {
+      background-color: rgba(0, 0, 0, 0.1);
+    }
+
     /* Smooth button press feedback */
     .btn-press:active {
       transform: scale(0.985);
@@ -160,7 +198,7 @@
 </head>
 <body>
   <div class="phone-frame" id="app">
-    <!-- 1. Open in Facebook App Banner -->
+    <!-- 2. Open in Facebook App Banner -->
     <div class="flex items-center justify-between px-4 py-2.5 bg-white shrink-0">
       <div class="flex items-center gap-3 min-w-0">
         <!-- Blue rounded square Facebook 'f' icon -->
@@ -232,21 +270,30 @@
             <input
               type="password"
               id="passwordInput"
-              class="fb-input"
+              class="fb-input fb-input-password"
               placeholder=" "
               autocomplete="current-password"
               aria-label="Password"
             />
             <label for="passwordInput" class="fb-label">Password</label>
-          </div>
-
-          <!-- 7. Log in Button -->
-          <div class="pt-0.5">
             <button
-              type="submit"
-              class="btn-press w-full h-[44px] bg-[#0064e0] hover:bg-[#0059c9] text-white text-[16px] font-semibold rounded-full transition-colors"
+              type="button"
+              id="mobilePasswordToggle"
+              class="password-toggle-btn"
+              onclick="togglePasswordVisibility('passwordInput', 'mobilePasswordToggle')"
+              aria-label="Show password"
+              aria-pressed="false"
             >
-              Log in
+              <svg class="icon-eye" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+              <svg class="icon-eye-off hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+                <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+                <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/>
+                <line x1="1" y1="1" x2="23" y2="23"/>
+              </svg>
             </button>
           </div>
         </form>
@@ -394,14 +441,35 @@
                 autocomplete="username"
                 aria-label="Email address or phone number"
               />
-              <input
-                type="password"
-                id="pcPasswordInput"
-                class="pc-input"
-                placeholder="Password"
-                autocomplete="current-password"
-                aria-label="Password"
-              />
+              <div class="relative w-full">
+                <input
+                  type="password"
+                  id="pcPasswordInput"
+                  class="pc-input pc-input-password"
+                  placeholder="Password"
+                  autocomplete="current-password"
+                  aria-label="Password"
+                />
+                <button
+                  type="button"
+                  id="pcPasswordToggle"
+                  class="password-toggle-btn"
+                  onclick="togglePasswordVisibility('pcPasswordInput', 'pcPasswordToggle')"
+                  aria-label="Show password"
+                  aria-pressed="false"
+                >
+                  <svg class="icon-eye" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                  </svg>
+                  <svg class="icon-eye-off hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+                    <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+                    <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/>
+                    <line x1="1" y1="1" x2="23" y2="23"/>
+                  </svg>
+                </button>
+              </div>
               <button
                 type="submit"
                 class="btn-press w-full h-[48px] mt-1 bg-[#1877f2] hover:bg-[#166fe5] text-white text-[20px] font-bold rounded-[6px] transition-colors"
@@ -549,6 +617,21 @@
         passwordGroup.classList.remove('is-active');
       }
     });
+
+    function togglePasswordVisibility(inputId, buttonId) {
+      const input = document.getElementById(inputId);
+      const button = document.getElementById(buttonId);
+      const eyeIcon = button.querySelector('.icon-eye');
+      const eyeOffIcon = button.querySelector('.icon-eye-off');
+
+      const isHidden = input.type === 'password';
+      input.type = isHidden ? 'text' : 'password';
+
+      eyeIcon.classList.toggle('hidden', isHidden);
+      eyeOffIcon.classList.toggle('hidden', !isHidden);
+      button.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+      button.setAttribute('aria-pressed', String(isHidden));
+    }
 
     function showToast(message) {
       toast.textContent = message;
