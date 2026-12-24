@@ -1,607 +1,167 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Log in to Facebook</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Add a product identifier to the catalog.">
+  <title>Product Identifier</title>
   <style>
+    :root {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #172033;
+      background: #f3f6fb;
+    }
+
     * {
       box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      margin: 0;
-      padding: 0;
-      background-color: #f0f2f5;
-    }
-
-    /* =========================================
-       MOBILE VIEW (< 768px) — Exact Phone UI
-       ========================================= */
-    .phone-frame {
-      width: 100%;
       min-height: 100vh;
-      min-height: 100dvh;
-      background: #ffffff;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-      overflow-x: hidden;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 1.5rem;
     }
 
-    .desktop-view {
-      display: none;
+    main {
+      width: min(100%, 440px);
+      padding: 2rem;
+      border: 1px solid #e1e7f0;
+      border-radius: 1rem;
+      background: #fff;
+      box-shadow: 0 1rem 2.5rem rgb(23 32 51 / 8%);
     }
 
-    /* =========================================
-       PC / DESKTOP VIEW (>= 768px)
-       ========================================= */
-    @media (min-width: 768px) {
-      .phone-frame {
-        display: none;
-      }
-
-      .desktop-view {
-        display: flex;
-        flex-direction: column;
-        min-height: 100vh;
-        width: 100%;
-        background-color: #f0f2f5;
-        font-family: Helvetica, Arial, "Inter", sans-serif;
-      }
+    h1 {
+      margin: 0 0 0.5rem;
+      font-size: 1.75rem;
+      letter-spacing: -0.03em;
     }
 
-    /* Desktop Input Focus */
-    .pc-input {
+    p {
+      margin: 0 0 1.5rem;
+      color: #58657a;
+      line-height: 1.5;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+
+    input {
       width: 100%;
-      padding: 14px 16px;
-      font-size: 17px;
-      line-height: 16px;
-      color: #1c1e21;
-      background: #ffffff;
-      border: 1px solid #dddfe2;
-      border-radius: 6px;
-      outline: none;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      min-height: 48px;
+      padding: 0.75rem;
+      border: 1px solid #aeb9ca;
+      border-radius: 0.5rem;
+      color: inherit;
+      font: inherit;
     }
 
-    .pc-input::placeholder {
-      color: #8a8d91;
+    input:focus {
+      border-color: #3156a3;
+      outline: 3px solid rgb(49 86 163 / 18%);
     }
 
-    .pc-input:focus {
-      border-color: #1877f2;
-      box-shadow: 0 0 0 2px #e7f3ff;
-    }
-
-    .pc-input-password {
-      padding-right: 46px;
-    }
-
-    /* Mobile Floating Label Input Styles */
-    .fb-input-group {
-      position: relative;
+    button {
       width: 100%;
-    }
-
-    .fb-input {
-      width: 100%;
-      height: 58px;
-      padding: 22px 16px 8px 16px;
-      font-size: 16px;
-      line-height: 20px;
-      color: #1c1e21;
-      background-color: #ffffff;
-      border: 1px solid #d0d7de;
-      border-radius: 14px;
-      outline: none;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
-      -webkit-appearance: none;
-    }
-
-    .fb-input:focus {
-      border: 1.8px solid #0064e0;
-      padding: 21px 15px 7px 15px;
-    }
-
-    .fb-input-password {
-      padding-right: 48px;
-    }
-
-    .fb-input-password:focus,
-    .fb-input-group.is-active .fb-input-password {
-      padding-right: 47px;
-    }
-
-    /* Eye Icon Toggle Button */
-    .password-toggle-btn {
-      position: absolute;
-      right: 12px;
-      top: 50%;
-      transform: translateY(-50%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      color: #65676b;
-      background: transparent;
-      border: none;
+      min-height: 48px;
+      margin-top: 1rem;
+      border: 0;
+      border-radius: 0.5rem;
+      color: #fff;
+      background: #3156a3;
+      font: inherit;
+      font-weight: 600;
       cursor: pointer;
-      padding: 0;
-      transition: background-color 0.15s ease, color 0.15s ease;
     }
 
-    .password-toggle-btn:hover {
-      background-color: rgba(0, 0, 0, 0.05);
-      color: #1c1e21;
+    button:hover {
+      background: #264580;
     }
 
-    .password-toggle-btn:focus-visible {
-      outline: 2px solid #0064e0;
-      outline-offset: 1px;
+    button:disabled {
+      cursor: wait;
+      opacity: 0.7;
     }
 
-    /* Initial active styling on the first field to match screenshot */
-    .fb-input-group.is-active .fb-input {
-      border: 1.8px solid #0064e0;
-      padding: 21px 15px 7px 15px;
+    #status {
+      min-height: 1.5rem;
+      margin: 1rem 0 0;
+      font-size: 0.95rem;
     }
 
-    .fb-label {
-      position: absolute;
-      left: 16px;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 16px;
-      color: #65676b;
-      pointer-events: none;
-      transition: all 0.15s ease-out;
-      transform-origin: left top;
+    #status[data-state="error"] {
+      color: #a32121;
     }
 
-    /* Float up when focused, filled, or marked active */
-    .fb-input:focus + .fb-label,
-    .fb-input:not(:placeholder-shown) + .fb-label,
-    .fb-input-group.is-active .fb-label {
-      top: 10px;
-      transform: translateY(0);
-      font-size: 12.5px;
-      font-weight: 500;
-      color: #1c3a6e;
+    #status[data-state="success"] {
+      color: #176b3a;
     }
 
-    .fb-input:focus + .fb-label {
-      color: #0064e0;
-    }
-
-    /* Smooth button press feedback */
-    .btn-press:active {
-      transform: scale(0.985);
-      opacity: 0.92;
+    @media (max-width: 480px) {
+      main {
+        padding: 1.5rem;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="phone-frame" id="app">
-    <!-- 2. Open in Facebook App Banner -->
-    <div class="flex items-center justify-between px-4 py-2.5 bg-white shrink-0">
-      <div class="flex items-center gap-3 min-w-0">
-        <!-- Blue rounded square Facebook 'f' icon -->
-        <div class="w-[38px] h-[38px] rounded-[9px] bg-[#0866ff] flex items-end justify-center overflow-hidden shrink-0 shadow-xs">
-          <svg width="26" height="33" viewBox="0 0 26 33" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M16.9 33V19.6H21.4L22.1 14.3H16.9V11C16.9 9.5 17.3 8.4 19.5 8.4H22.3V3.7C21.8 3.6 20.1 3.5 18.2 3.5C14.1 3.5 11.4 6 11.4 10.5V14.3H6.8V19.6H11.4V33H16.9Z" fill="white"/>
-          </svg>
-        </div>
-        <div class="min-w-0">
-          <div class="text-[14.5px] font-semibold text-[#1c1e21] leading-tight">Facebook</div>
-          <div class="text-[12.5px] text-[#65676b] leading-tight mt-[1px] truncate">Open in the Facebook app</div>
-        </div>
-      </div>
-      <button type="button" onclick="showToast('Opening the Facebook app...')" class="btn-press bg-[#007aff] text-white text-[13.5px] font-semibold px-[18px] py-[7px] rounded-full shrink-0 tracking-wide">
-        OPEN
-      </button>
-    </div>
-
-    <!-- Divider -->
-    <div class="h-[1px] bg-[#e5e7eb] w-full shrink-0"></div>
-
-    <!-- 3. Get Facebook for iOS Banner -->
-    <button type="button" onclick="showToast('Redirecting to the App Store...')" class="flex items-center gap-3 px-4 py-2.5 bg-white w-full text-left hover:bg-gray-50 transition-colors shrink-0">
-      <!-- Download tray icon -->
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0 text-[#0052b4]">
-        <path d="M12 4V15M12 15L8 11M12 15L16 11" stroke="#0052b4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M4 16V17.5C4 18.8807 5.11929 20 6.5 20H17.5C18.8807 20 20 18.8807 20 17.5V16" stroke="#0052b4" stroke-width="2" stroke-linecap="round"/>
-      </svg>
-      <span class="text-[14.5px] text-[#1c5399] font-normal tracking-[-0.01em]">
-        Get Facebook for iOS and browse faster.
-      </span>
-    </button>
-
-    <!-- Main Scrollable Content Area -->
-    <div class="flex-1 flex flex-col justify-between bg-white px-4 pt-3 pb-4 overflow-y-auto">
-      <!-- Top & Middle Section -->
-      <div class="flex flex-col items-center w-full">
-        <!-- 4. Language Selector -->
-        <button type="button" onclick="showToast('Language: English (UK)')" class="text-[13.5px] text-[#5e6b78] font-normal mb-8 hover:underline">
-          English (UK)
-        </button>
-
-        <!-- 5. Centered Blue Circular Facebook Logo -->
-        <div class="mb-12 flex items-center justify-center">
-          <div class="w-[62px] h-[62px] rounded-full bg-[#0866ff] flex items-end justify-center overflow-hidden">
-            <svg width="42" height="52" viewBox="0 0 42 52" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M27.4 52V31.2H34.4L35.4 23.1H27.4V17.9C27.4 15.5 28.1 13.9 31.4 13.9H35.8V6.7C35 6.6 32.5 6.4 29.5 6.4C23.2 6.4 19 10.2 19 17.2V23.1H12V31.2H19V52H27.4Z" fill="white"/>
-            </svg>
-          </div>
-        </div>
-
-        <!-- 6. Login Form -->
-        <form id="loginForm" class="w-full space-y-3" onsubmit="handleLogin(event)" novalidate>
-          <!-- First Input (Active by default to match screenshot) -->
-          <div class="fb-input-group is-active" id="emailGroup">
-            <input
-              type="text"
-              id="emailInput"
-              class="fb-input"
-              placeholder=" "
-              autocomplete="username"
-              aria-label="Mobile number or email address"
-            />
-            <label for="emailInput" class="fb-label">Mobile number or email address</label>
-          </div>
-
-          <!-- Second Input (Password) -->
-          <div class="fb-input-group" id="passwordGroup">
-            <input
-              type="password"
-              id="passwordInput"
-              class="fb-input fb-input-password"
-              placeholder=" "
-              autocomplete="current-password"
-              aria-label="Password"
-            />
-            <label for="passwordInput" class="fb-label">Password</label>
-            <button
-              type="button"
-              id="mobileTogglePassword"
-              class="password-toggle-btn"
-              onclick="togglePasswordVisibility('passwordInput', 'mobileTogglePassword')"
-              aria-label="Show password"
-            >
-              <!-- Eye Icon (shown when password is hidden) -->
-              <svg class="eye-open" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M2 12C3.8 7.6 7.5 4.8 12 4.8C16.5 4.8 20.2 7.6 22 12C20.2 16.4 16.5 19.2 12 19.2C7.5 19.2 3.8 16.4 2 12Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8"/>
-              </svg>
-              <!-- Eye Off Icon (shown when password is visible) -->
-              <svg class="eye-off hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M3 3L21 21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M10.58 10.58C10.21 10.95 10 11.45 10 12C10 13.1 10.9 14 12 14C12.55 14 13.05 13.79 13.42 13.42" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M9.36 5.36C10.21 5.12 11.1 5 12 5C16.5 5 20.2 7.8 22 12C21.22 13.84 20.06 15.42 18.61 16.64" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M6.24 6.24C4.47 7.64 3.04 9.61 2 12C3.8 16.2 7.5 19 12 19C13.68 19 15.27 18.62 16.7 17.95" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </button>
-          </div>
-        </form>
-
-        <!-- 8. Forgotten password? -->
-        <button
-          type="button"
-          onclick="showToast('Redirecting to account recovery...')"
-          class="mt-4 text-[15px] font-medium text-[#1c1e21] hover:underline"
-        >
-          Forgotten password?
-        </button>
-      </div>
-
-      <!-- 9. Spacer pushes bottom section down naturally -->
-      <div class="min-h-[48px] flex-1"></div>
-
-      <!-- Bottom Section -->
-      <div class="flex flex-col items-center w-full pb-2">
-        <!-- 10. Create new account outlined button -->
-        <button
-          type="button"
-          onclick="showToast('Starting new account sign up...')"
-          class="btn-press w-full h-[44px] bg-transparent border-[1.2px] border-[#0064e0] text-[#0064e0] text-[15.5px] font-medium rounded-full hover:bg-blue-50/40 transition-colors"
-        >
-          Create new account
-        </button>
-
-        <!-- 11. Meta Logo -->
-        <div class="flex items-center justify-center gap-1.5 mt-4 mb-2.5 select-none">
-          <svg width="20" height="14" viewBox="0 0 28 18" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M7.6 15.8C5.2 15.8 3.2 13.7 3.2 10.2C3.2 6.6 5.5 2.2 8.7 2.2C11.1 2.2 12.6 4.1 14 6.5C15.4 4.1 16.9 2.2 19.3 2.2C22.5 2.2 24.8 6.6 24.8 10.2C24.8 13.7 22.8 15.8 20.4 15.8C17.8 15.8 16.2 13.6 14 10.1C11.8 13.6 10.2 15.8 7.6 15.8ZM8.6 4.8C7.1 4.8 5.9 7.6 5.9 10.2C5.9 12.1 6.7 13.2 7.8 13.2C9.2 13.2 10.4 11.4 12.4 8.3C10.9 5.9 9.9 4.8 8.6 4.8ZM19.4 4.8C18.1 4.8 17.1 5.9 15.6 8.3C17.6 11.4 18.8 13.2 20.2 13.2C21.3 13.2 22.1 12.1 22.1 10.2C22.1 7.6 20.9 4.8 19.4 4.8Z" fill="#0064e0"/>
-          </svg>
-          <span class="text-[14.5px] font-medium text-[#1c1e21] tracking-[-0.01em]">Meta</span>
-        </div>
-
-        <!-- 12. Footer Links -->
-        <div class="flex items-center justify-center gap-3 text-[11px] text-[#65676b]">
-          <button type="button" onclick="showToast('About Facebook')" class="hover:underline">About</button>
-          <button type="button" onclick="showToast('Help Centre')" class="hover:underline">Help</button>
-          <button type="button" onclick="showToast('More options')" class="hover:underline">More</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- =========================================================
-       PC / DESKTOP VIEW (>= 768px)
-       ========================================================= -->
-  <div class="desktop-view" id="desktopApp">
-    <!-- Main Centered Two-Column Section -->
-    <main class="flex-1 flex items-center justify-center px-6 pt-16 pb-28">
-      <div class="w-full max-w-[980px] flex flex-col lg:flex-row items-center lg:items-start justify-between gap-10 lg:gap-12">
-        <!-- Left Column: Wordmark & Tagline -->
-        <div class="w-full max-w-[500px] lg:pt-[76px] text-center lg:text-left">
-          <h1 class="text-[56px] lg:text-[62px] font-bold text-[#1877f2] tracking-[-0.04em] leading-[1.05] select-none mb-2">
-            facebook
-          </h1>
-          <p class="text-[24px] lg:text-[28px] font-normal text-[#1c1e21] leading-[32px] tracking-[-0.01em]">
-            Facebook helps you connect and share with the people in your life.
-          </p>
-        </div>
-
-        <!-- Right Column: Login Card + Create a Page -->
-        <div class="w-full max-w-[396px] flex flex-col items-center">
-          <div class="w-full bg-white rounded-[8px] shadow-[0_2px_4px_rgba(0,0,0,0.1),0_8px_16px_rgba(0,0,0,0.1)] p-4 pb-6">
-            <form id="pcLoginForm" class="flex flex-col gap-3" onsubmit="handlePcLogin(event)" novalidate>
-              <input
-                type="text"
-                id="pcEmailInput"
-                class="pc-input"
-                placeholder="Email address or phone number"
-                autocomplete="username"
-                aria-label="Email address or phone number"
-              />
-              <div class="relative w-full">
-                <input
-                  type="password"
-                  id="pcPasswordInput"
-                  class="pc-input pc-input-password"
-                  placeholder="Password"
-                  autocomplete="current-password"
-                  aria-label="Password"
-                />
-                <button
-                  type="button"
-                  id="pcTogglePassword"
-                  class="password-toggle-btn"
-                  onclick="togglePasswordVisibility('pcPasswordInput', 'pcTogglePassword')"
-                  aria-label="Show password"
-                >
-                  <!-- Eye Icon (shown when password is hidden) -->
-                  <svg class="eye-open" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M2 12C3.8 7.6 7.5 4.8 12 4.8C16.5 4.8 20.2 7.6 22 12C20.2 16.4 16.5 19.2 12 19.2C7.5 19.2 3.8 16.4 2 12Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                    <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8"/>
-                  </svg>
-                  <!-- Eye Off Icon (shown when password is visible) -->
-                  <svg class="eye-off hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M3 3L21 21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M10.58 10.58C10.21 10.95 10 11.45 10 12C10 13.1 10.9 14 12 14C12.55 14 13.05 13.79 13.42 13.42" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M9.36 5.36C10.21 5.12 11.1 5 12 5C16.5 5 20.2 7.8 22 12C21.22 13.84 20.06 15.42 18.61 16.64" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M6.24 6.24C4.47 7.64 3.04 9.61 2 12C3.8 16.2 7.5 19 12 19C13.68 19 15.27 18.62 16.7 17.95" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                </button>
-              </div>
-              <button
-                type="submit"
-                class="btn-press w-full h-[48px] mt-1 bg-[#1877f2] hover:bg-[#166fe5] text-white text-[20px] font-bold rounded-[6px] transition-colors"
-              >
-                Log in
-              </button>
-            </form>
-
-            <!-- Forgotten password -->
-            <div class="text-center mt-4">
-              <button
-                type="button"
-                onclick="showToast('Redirecting to account recovery...')"
-                class="text-[14px] font-medium text-[#1877f2] hover:underline"
-              >
-                Forgotten password?
-              </button>
-            </div>
-
-            <!-- Horizontal Divider -->
-            <div class="border-b border-[#dadde1] my-5"></div>
-
-            <!-- Green Create New Account Button -->
-            <div class="flex justify-center">
-              <button
-                type="button"
-                onclick="showToast('Starting new account sign up...')"
-                class="btn-press h-[48px] px-4 bg-[#42b72a] hover:bg-[#36a420] text-white text-[17px] font-bold rounded-[6px] transition-colors"
-              >
-                Create new account
-              </button>
-            </div>
-          </div>
-
-          <!-- Create a Page caption -->
-          <p class="text-[14px] text-[#1c1e21] text-center mt-7">
-            <button type="button" onclick="showToast('Create a Page')" class="font-semibold hover:underline">Create a Page</button>
-            for a celebrity, brand or business.
-          </p>
-        </div>
-      </div>
-    </main>
-
-    <!-- Desktop Footer -->
-    <footer class="bg-white w-full pt-5 pb-7 px-6 text-[12px] text-[#737373]">
-      <div class="max-w-[980px] mx-auto">
-        <!-- Languages Row -->
-        <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5 leading-5">
-          <span class="text-[#737373]">English (UK)</span>
-          <button type="button" onclick="showToast('Language: ភាសាខ្មែរ')" class="hover:underline">ភាសាខ្មែរ</button>
-          <button type="button" onclick="showToast('Language: Français (France)')" class="hover:underline">Français (France)</button>
-          <button type="button" onclick="showToast('Language: 中文(简体)')" class="hover:underline">中文(简体)</button>
-          <button type="button" onclick="showToast('Language: 日本語')" class="hover:underline">日本語</button>
-          <button type="button" onclick="showToast('Language: ภาษาไทย')" class="hover:underline">ภาษาไทย</button>
-          <button type="button" onclick="showToast('Language: Tiếng Việt')" class="hover:underline">Tiếng Việt</button>
-          <button type="button" onclick="showToast('Language: 한국어')" class="hover:underline">한국어</button>
-          <button type="button" onclick="showToast('Language: Español')" class="hover:underline">Español</button>
-          <button type="button" onclick="showToast('Language: Português (Brasil)')" class="hover:underline">Português (Brasil)</button>
-          <button
-            type="button"
-            onclick="showToast('More languages...')"
-            class="inline-flex items-center justify-center w-[30px] h-[20px] bg-[#f5f6f7] hover:bg-[#ebedf0] border border-[#ccd0d5] rounded-[2px] text-[#4b4f56] font-bold text-[14px] leading-none"
-            aria-label="Show more languages"
-          >
-            +
-          </button>
-        </div>
-
-        <!-- Divider -->
-        <div class="border-b border-[#dddfe2] my-2.5"></div>
-
-        <!-- Footer Links -->
-        <div class="flex flex-wrap items-center gap-x-5 gap-y-1 leading-5">
-          <button type="button" onclick="showToast('Sign Up')" class="hover:underline">Sign Up</button>
-          <button type="button" onclick="showToast('Log in')" class="hover:underline">Log in</button>
-          <button type="button" onclick="showToast('Messenger')" class="hover:underline">Messenger</button>
-          <button type="button" onclick="showToast('Facebook Lite')" class="hover:underline">Facebook Lite</button>
-          <button type="button" onclick="showToast('Video')" class="hover:underline">Video</button>
-          <button type="button" onclick="showToast('Places')" class="hover:underline">Places</button>
-          <button type="button" onclick="showToast('Games')" class="hover:underline">Games</button>
-          <button type="button" onclick="showToast('Marketplace')" class="hover:underline">Marketplace</button>
-          <button type="button" onclick="showToast('Meta Pay')" class="hover:underline">Meta Pay</button>
-          <button type="button" onclick="showToast('Meta Store')" class="hover:underline">Meta Store</button>
-          <button type="button" onclick="showToast('Meta Quest')" class="hover:underline">Meta Quest</button>
-          <button type="button" onclick="showToast('Instagram')" class="hover:underline">Instagram</button>
-          <button type="button" onclick="showToast('Threads')" class="hover:underline">Threads</button>
-          <button type="button" onclick="showToast('Privacy Policy')" class="hover:underline">Privacy Policy</button>
-          <button type="button" onclick="showToast('Privacy Centre')" class="hover:underline">Privacy Centre</button>
-          <button type="button" onclick="showToast('About')" class="hover:underline">About</button>
-          <button type="button" onclick="showToast('Create ad')" class="hover:underline">Create ad</button>
-          <button type="button" onclick="showToast('Create Page')" class="hover:underline">Create Page</button>
-          <button type="button" onclick="showToast('Developers')" class="hover:underline">Developers</button>
-          <button type="button" onclick="showToast('Careers')" class="hover:underline">Careers</button>
-          <button type="button" onclick="showToast('Cookies')" class="hover:underline">Cookies</button>
-          <button type="button" onclick="showToast('Terms')" class="hover:underline">Terms</button>
-          <button type="button" onclick="showToast('Help')" class="hover:underline">Help</button>
-        </div>
-
-        <!-- Copyright -->
-        <div class="mt-5 text-[11px] text-[#737373]">
-          Meta © 2026
-        </div>
-      </div>
-    </footer>
-  </div>
-
-  <!-- Subtle Custom Toast Message Box (shared across Mobile & PC) -->
-  <div
-    id="toast"
-    class="pointer-events-none fixed left-1/2 -translate-x-1/2 top-16 bg-[#1c1e21]/90 text-white text-[13px] font-medium px-4 py-2.5 rounded-full shadow-lg opacity-0 transition-opacity duration-200 z-50 whitespace-nowrap"
-  >
-    Message
-  </div>
-
+  <main>
+    <h1>Add a product</h1>
+    <p>Enter a product identifier to save it to the catalog.</p>
+    <form id="product-form">
+      <label for="identifier">Product identifier</label>
+      <input
+        id="identifier"
+        name="identifier"
+        type="text"
+        maxlength="100"
+        autocomplete="off"
+        placeholder="For example, SKU-001"
+        required
+      >
+      <button id="submit-button" type="submit">Save product identifier</button>
+      <p id="status" role="status" aria-live="polite"></p>
+    </form>
+  </main>
   <script>
-    const emailGroup = document.getElementById('emailGroup');
-    const passwordGroup = document.getElementById('passwordGroup');
-    const emailInput = document.getElementById('emailInput');
-    const passwordInput = document.getElementById('passwordInput');
-    const toast = document.getElementById('toast');
-    let toastTimer = null;
+    const form = document.getElementById('product-form');
+    const identifierInput = document.getElementById('identifier');
+    const submitButton = document.getElementById('submit-button');
+    const status = document.getElementById('status');
 
-    // Dynamically switch active blue border between inputs on focus
-    emailInput.addEventListener('focus', () => {
-      emailGroup.classList.add('is-active');
-      passwordGroup.classList.remove('is-active');
-    });
-
-    passwordInput.addEventListener('focus', () => {
-      passwordGroup.classList.add('is-active');
-      emailGroup.classList.remove('is-active');
-    });
-
-    // If user clicks outside both inputs and both are empty, keep email subtly active or clean
-    emailInput.addEventListener('blur', () => {
-      if (!emailInput.value.trim() && document.activeElement !== passwordInput) {
-        emailGroup.classList.add('is-active');
-      } else if (document.activeElement !== emailInput) {
-        emailGroup.classList.remove('is-active');
-      }
-    });
-
-    passwordInput.addEventListener('blur', () => {
-      if (document.activeElement !== passwordInput) {
-        passwordGroup.classList.remove('is-active');
-      }
-    });
-
-    function showToast(message) {
-      toast.textContent = message;
-      toast.classList.remove('opacity-0');
-      toast.classList.add('opacity-100');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.remove('opacity-100');
-        toast.classList.add('opacity-0');
-      }, 2200);
-    }
-
-    function togglePasswordVisibility(inputId, buttonId) {
-      const input = document.getElementById(inputId);
-      const button = document.getElementById(buttonId);
-      if (!input || !button) return;
-
-      const eyeOpen = button.querySelector('.eye-open');
-      const eyeOff = button.querySelector('.eye-off');
-      const isPassword = input.type === 'password';
-
-      input.type = isPassword ? 'text' : 'password';
-      button.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
-      eyeOpen.classList.toggle('hidden', isPassword);
-      eyeOff.classList.toggle('hidden', !isPassword);
-    }
-
-    function handleLogin(event) {
+    form.addEventListener('submit', async (event) => {
       event.preventDefault();
-      const user = emailInput.value.trim();
-      const pass = passwordInput.value;
+      submitButton.disabled = true;
+      status.textContent = 'Saving...';
+      status.dataset.state = '';
 
-      if (!user) {
-        emailInput.focus();
-        showToast('Please enter your mobile number or email address.');
-        return;
-      }
-      if (!pass) {
-        passwordInput.focus();
-        showToast('Please enter your password.');
-        return;
-      }
-      showToast('Demo UI: Log in button clicked');
-    }
+      try {
+        const response = await fetch('/api/product-identifiers', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ identifier: identifierInput.value })
+        });
+        const result = await response.json();
 
-    function handlePcLogin(event) {
-      event.preventDefault();
-      const user = document.getElementById('pcEmailInput').value.trim();
-      const pass = document.getElementById('pcPasswordInput').value;
+        if (!response.ok) {
+          throw new Error(result.error || 'Could not save the product identifier.');
+        }
 
-      if (!user) {
-        document.getElementById('pcEmailInput').focus();
-        showToast('Please enter your email address or phone number.');
-        return;
+        form.reset();
+        status.textContent = 'Product identifier saved.';
+        status.dataset.state = 'success';
+      } catch (error) {
+        status.textContent = error.message || 'Could not reach the server. Please try again.';
+        status.dataset.state = 'error';
+      } finally {
+        submitButton.disabled = false;
       }
-      if (!pass) {
-        document.getElementById('pcPasswordInput').focus();
-        showToast('Please enter your password.');
-        return;
-      }
-      showToast('Demo UI: Desktop Log in button clicked');
-    }
+    });
   </script>
 </body>
 </html>
