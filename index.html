@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Class schedule for March and April.">
+  <title>Class Schedule | March &amp; April</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #172033;
+      background: #f3f6fb;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 2rem 1rem;
+    }
+
+    main {
+      width: min(100%, 720px);
+      padding: clamp(1.25rem, 5vw, 2.5rem);
+      border: 1px solid #e1e7f0;
+      border-radius: 1rem;
+      background: #fff;
+      box-shadow: 0 1rem 2.5rem rgb(23 32 51 / 8%);
+    }
+
+    h1 {
+      margin: 0 0 1.5rem;
+      font-size: clamp(1.5rem, 5vw, 2rem);
+      letter-spacing: -0.03em;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      min-width: 420px;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    caption {
+      margin-bottom: 0.75rem;
+      color: #58657a;
+      text-align: left;
+    }
+
+    th,
+    td {
+      padding: 0.9rem 1rem;
+      border-bottom: 1px solid #e1e7f0;
+    }
+
+    thead th {
+      color: #fff;
+      background: #3156a3;
+    }
+
+    thead th:first-child {
+      border-top-left-radius: 0.5rem;
+    }
+
+    thead th:last-child {
+      border-top-right-radius: 0.5rem;
+    }
+
+    tbody th {
+      color: #34425a;
+      font-weight: 600;
+    }
+
+    tbody tr:last-child th,
+    tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    @media (max-width: 480px) {
+      th,
+      td {
+        padding: 0.75rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Class Schedule</h1>
+    <div class="table-wrap">
+      <table>
+        <caption>Classes for March and April</caption>
+        <thead>
+          <tr>
+            <th scope="col">Time</th>
+            <th scope="col">March</th>
+            <th scope="col">April</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">10 am - 11 am</th>
+            <td rowspan="2">Mathematics</td>
+            <td>XML</td>
+          </tr>
+          <tr>
+            <th scope="row">11:30 am - 12:30 pm</th>
+            <td>Programming</td>
+          </tr>
+          <tr>
+            <th scope="row">3 pm - 5 pm</th>
+            <td>DBMS</td>
+            <td>Digital Logic</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</body>
+</html>
